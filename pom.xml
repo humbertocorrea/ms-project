@@ -6,10 +6,10 @@
 
     <!-- Parâmetros básicos do projeto -->
     <groupId>com.example</groupId>
-    <artifactId>demo</artifactId>
+    <artifactId>hrcsystems</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>demo</name>
-    <description>Projeto de demonstração para Spring Boot</description>
+    <name>hrcsystems</name>
+    <description>Projeto hrcsystems Spring Boot</description>
 
     <!-- Definição do parent Spring Boot -->
     <parent>

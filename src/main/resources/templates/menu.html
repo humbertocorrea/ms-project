@@ -1,0 +1,108 @@
+<nav id="menu" th:fragment="menu">
+    <span class="menu-toggle" onclick="toggleMenu()">&#9776;</span>
+    <ul>
+        <li>
+            <a href="#">Cadastros &#9662;</a>
+            <ul class="submenu">
+                <li><a href="/cadastros/usuarios">Usuários</a></li>
+                <li><a href="/template/cad_template">Templates</a></li>
+                <li><a href="/cadastros/moedas">Moedas</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#">Relatórios &#9662;</a>
+            <ul class="submenu">
+                <li><a href="/relatorios/usuarios">Usuários</a></li>
+                <li><a href="/relatorios/templates">Templates</a></li>
+                <li><a href="/relatorios/moedas">Moedas</a></li>
+            </ul>
+        </li>
+        <li><a href="/config">Configurações</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+    <style>
+        nav {
+            display: flex;
+            flex-direction: column;
+            background: #222;
+            padding: 10px;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+            position: relative;
+        }
+        nav ul li {
+            position: relative;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        nav ul li a:hover {
+            background: #444;
+        }
+        .submenu {
+            display: none;
+            position: absolute;
+            background: #333;
+            padding: 0;
+            border-radius: 4px;
+            top: 100%;
+            left: 0;
+            list-style: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        .submenu li {
+            width: 200px;
+        }
+        .submenu li a {
+            padding: 10px;
+        }
+        .submenu li a:hover {
+            background: #555;
+        }
+        nav ul li:hover .submenu {
+            display: block;
+        }
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                display: none;
+                gap: 10px;
+            }
+            nav ul.show {
+                display: flex;
+            }
+            .submenu {
+                position: relative;
+                width: 100%;
+                background: #444;
+                box-shadow: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("menu").querySelector("ul");
+            menu.classList.toggle("show");
+        }
+    </script>
+</nav>

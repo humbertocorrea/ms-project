@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>HRC Systems</title>
+	<a id="json" href=""></a>
+	<style>
+      div {
+        margin-bottom: 1px;
+      }
+      label {
+        display: inline-block;
+        width: 50px;
+        text-align: right;
+      }
+    </style>
+</head>
+<body>
+	<h1 id="title"></h1>
+	<div id="lister">
+		<div id="btn_crud">
+			<button class="menu-toggle" onclick="toggleMenu()">Menu</button>
+			<button id="btn_new" onclick="neww()">+ Novo</button>
+			<button id="btn_edit" onclick="edit()">& Editar</button>
+			<button id="btn_delete" onclick="deletee()">- Deletar</button>		
+			    
+		    <nav class="menu" id="menu">
+		      <ul>
+		        <li><a href="#">Página 1</a></li>
+		        <li><a href="#">Página 2</a></li>
+		      </ul>
+		    </nav>
+		    
+		</div>
+		<br />
+		<table id="templateTable">
+			<thead>
+				<tr>
+					<th>#</th>
+					<th>ID</th>
+					<th>Descrição</th>
+				</tr>
+			</thead>
+			<tbody id="tableBody">
+			</tbody>
+		</table>
+		<br/>
+		<div id="pagination">
+			<button id="previous" onclick="previousPage()">&lt;</button>
+			<span id="currentPage"></span>
+			<button id="next" onclick="nextPage()">&gt;</button>
+		</div>
+	</div>
+	<div id="new">
+		<h1 id="new_h">Novo</h1>
+		<label for="fname">Id:</label><input type="text" id="fname" name="fname" readonly="readonly"><br>
+		<label for="lname">Desc:</label><input type="text" id="lname" name="lname"><br><br/>
+		<button id="save" onclick="save()">Salvar</button>
+	</div>
+	<div id="edit">
+		<h1 id="edit_h">Editar</h1>
+		<label for="fname">Id:</label><input type="text" id="fname" name="fname" readonly="readonly"><br>
+		<label for="lname">Desc:</label><input type="text" id="lname" name="lname"><br><br/>
+		<button id="save" onclick="update()">Salvar</button>
+	</div>
+	<script>
+    document.onload = startFunction();
+    function startFunction(){    	  
+		console.log("onLoad...");
+		document.getElementById("lister").hidden = false;
+		document.getElementById("new").hidden = true;
+		document.getElementById("edit").hidden = true;
+    }
+    function toggleMenu() {
+        var menu = document.getElementById('menu');
+        if (menu.style.transform === 'translateX(0%)') {
+          menu.style.transform = 'translateX(-100%)';
+        } else {
+          menu.style.transform = 'translateX(0%)';
+        }
+    }
+    const itemsPerPage = 15;
+    let currentPage = 1;
+    let templates = [];      
+      window.onload = async () => {
+    	  try {
+          	//var urldb = 'https://a573-2804-d57-4b1c-7f00-458e-a770-7951-314c.ngrok-free.app/template';
+        	var urldb = 'http://localhost:8080/template';
+            const response = await fetch( urldb, {
+    	      method: 'GET',
+    	      headers: {
+    	        'Content-Type': 'application/json',
+    	      },
+    	    });
+    	 if (response.ok) {
+            templates = await response.json();
+            const ttitle = document.querySelector("#title");
+            const json = document.querySelector("#json");
+            json.append(response.url);
+            const tableDesc = response.url.substr(document.baseURI.length, response.url.length);
+            ttitle.append('Gerenciamento de '+tableDesc+'s');
+            renderPage(currentPage);
+          } else {
+            console.log(`Erro ${response.status}: ${response.statusText}`);
+          }
+        } catch (error) {
+          console.error(error);
+        }
+      };
+      const renderPage = (page) => {
+        const startIndex = (page - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const tableBody = document.querySelector("#tableBody");
+        tableBody.innerHTML = "";
+        for (let i = startIndex; i < endIndex && i < templates.length; i++) {
+          const template = templates[i];
+          const row = document.createElement("tr");
+          const idCell = document.createElement("td");
+          const descriptionCell = document.createElement("td");
+          const radioCell = document.createElement("td");
+          const radioButton = document.createElement("input");
+          idCell.textContent = template.id;
+          descriptionCell.textContent = template.description;
+          radioButton.type = "radio";
+          radioButton.name = "templateId";
+          radioButton.value = template.id;
+          radioCell.appendChild(radioButton);
+          row.appendChild(radioCell);
+          row.appendChild(idCell);
+          row.appendChild(descriptionCell);
+          tableBody.appendChild(row);
+        }
+        const currentPageElement = document.querySelector("#currentPage");
+        currentPageElement.textContent = `Página ${page}`;
+      };
+      const previousPage = () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderPage(currentPage);
+        }
+      };
+      const nextPage = () => {
+          if (currentPage > 0) {
+            currentPage++;
+            renderPage(currentPage);
+          }
+      };
+      const neww = () => {
+			console.log("to-do-new");
+			document.getElementById("lister").hidden = true;
+			document.getElementById("new").hidden = false;
+			document.getElementById("edit").hidden = true;
+      };
+      const edit = () => {
+    		console.log("edit");
+			document.getElementById("lister").hidden = true;
+			document.getElementById("new").hidden = true;
+			document.getElementById("edit").hidden = false;
+      };
+      const deletee = () => {
+  			console.log("deletee ... implementar ... ");
+  			startFunction();
+      };
+      const save = () => {
+			console.log("save ... implementar ... ");
+			startFunction();
+      };
+      const update = () => {
+			console.log("update ... implementar ... ");
+			startFunction();
+  	  };
+    </script>
+</body>
+</html>

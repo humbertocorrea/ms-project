@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRC Systems</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Caveat', cursive;
+            background-color: #fff;
+            color: #333;
+            padding: 20px;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: transparent;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px dashed #333;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .header-buttons button {
+            padding: 8px 12px;
+            border: 1px dashed #333;
+            background-color: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+            color: #333;
+            font-family: 'Caveat', cursive;
+        }
+        .header-buttons button:hover {
+            background-color: #f0f0f0;
+        }
+        .separator {
+            border-top: 2px dashed #333;
+            margin: 20px 0;
+        }
+        footer {
+            background-color: transparent;
+            color: #333;
+            padding: 10px 20px;
+            text-align: center;
+            border: 2px dashed #333;
+            font-size: 14px;
+        }
+        label {
+            display: inline-block;
+            width: 80px;
+            text-align: right;
+            margin-right: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"] {
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px dashed #333;
+            border-radius: 4px;
+            width: 200px;
+            font-size: 14px;
+        }
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: 1px dashed #333;
+            background-color: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+            color: #333;
+            font-family: 'Caveat', cursive;
+        }
+        button:hover {
+            background-color: #f0f0f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            border: 1px dashed #333;
+            border-radius: 4px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px dashed #333;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+        .menu {
+            display: none;
+            position: absolute;
+            top: 50px;
+            left: 20px;
+            background-color: transparent;
+            border: 1px dashed #333;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            font-family: 'Caveat', cursive;
+        }
+        .menu ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .menu ul li {
+            margin: 10px 0;
+        }
+        .menu-toggle {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 16px;
+            padding: 8px 12px;
+            background-color: transparent;
+            border: 1px dashed #333;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: 'Caveat', cursive;
+        }
+        .menu-toggle:hover {
+            background-color: #f0f0f0;
+        }
+        #pagination {
+            text-align: center;
+            margin-top: 20px;
+        }
+        #pagination button {
+            padding: 5px 10px;
+            margin: 0 5px;
+            border: 1px dashed #333;
+            border-radius: 4px;
+            background-color: transparent;
+            font-family: 'Caveat', cursive;
+        }
+        #pagination button:hover {
+            background-color: #f0f0f0;
+        }        
+        #divtable {
+        	min-height: 670px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-buttons">
+            <button onclick="goBack()">Voltar</button>
+        </div>
+        <div>
+            Gerenciamento de Templates
+        </div>
+        <div class="header-buttons">           
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+    <div id="lister">
+        <div id="btn_crud">
+            <button class="menu-toggle" onclick="toggleMenu()">Menu</button>
+            <button id="btn_new" onclick="neww()">+ Novo</button>
+            <button id="btn_edit" onclick="edit()">& Editar</button>
+            <button id="btn_delete" onclick="deletee()">- Deletar</button>
+
+            <nav class="menu" id="menu">
+                <ul>
+                    <li><a href="#">Página 1</a></li>
+                    <li><a href="#">Página 2</a></li>
+                </ul>
+            </nav>
+        </div>
+	    <div id="divtable">
+	        <table id="templateTable">
+	            <thead>
+	                <tr>
+	                    <th>#</th>
+	                    <th>ID</th>
+	                    <th>Descrição</th>
+	                </tr>
+	            </thead>
+	            <tbody id="tableBody"></tbody>
+	        </table>
+        </div>     
+        <div id="pagination">
+            <button id="previous" onclick="previousPage()">&lt;</button>
+            <span id="currentPage"></span>
+            <button id="next" onclick="nextPage()">&gt;</button>
+        </div>
+    </div>
+
+    <div id="new" class="hidden">
+        <h1 id="new_h">Novo</h1>
+        <label for="fname">Id:</label><input type="text" id="fname" name="fname" readonly="readonly"><br>
+        <label for="lname">Desc:</label><input type="text" id="lname" name="lname"><br><br/>
+        <button id="save" onclick="save()">Salvar</button>
+    </div>
+
+    <div id="edit" class="hidden">
+        <h1 id="edit_h">Editar</h1>
+        <label for="fname">Id:</label><input type="text" id="fname" name="fname" readonly="readonly"><br>
+        <label for="lname">Desc:</label><input type="text" id="lname" name="lname"><br><br/>
+        <button id="save" onclick="update()">Salvar</button>
+    </div>
+    <footer>
+        &copy; 2025 Gerenciamento de Templates
+    </footer>
+    <script>
+        document.onload = startFunction();
+        function startFunction(){     
+            console.log("onLoad...");
+            document.getElementById("lister").hidden = false;
+            document.getElementById("new").hidden = true;
+            document.getElementById("edit").hidden = true;
+        }
+        function toggleMenu() {
+            var menu = document.getElementById('menu');
+            if (menu.style.display === 'block') {
+                menu.style.display = 'none';
+            } else {
+                menu.style.display = 'block';
+            }
+        }
+        function goBack() {
+            window.history.back();
+        }
+        function logout() {
+            console.log("Logout...");           
+        }
+        const itemsPerPage = 15;
+        let currentPage = 1;
+        let templates = [];
+        window.onload = async () => {
+            try {
+            	var urldb = 'https://a573-2804-d57-4b1c-7f00-458e-a770-7951-314c.ngrok-free.app/template';
+            	var urldblocal = 'http://localhost:8080/template';
+                const response = await fetch( urldb, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                if (response.ok) {
+                    templates = await response.json();
+                    const ttitle = document.querySelector("#title");
+                    const json = document.querySelector("#json");
+                    json.append(response.url);
+                    const tableDesc = response.url.substr(document.baseURI.length, response.url.length);
+                    ttitle.append('Gerenciamento de '+tableDesc+'s');
+                    renderPage(currentPage);
+                } else {
+                    console.log(`Erro ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        };
+        const renderPage = (page) => {
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const tableBody = document.querySelector("#tableBody");
+            tableBody.innerHTML = "";
+            for (let i = startIndex; i < endIndex && i < templates.length; i++) {
+                const template = templates[i];
+                const row = document.createElement("tr");
+                const idCell = document.createElement("td");
+                const descriptionCell = document.createElement("td");
+                const radioCell = document.createElement("td");
+                const radioButton = document.createElement("input");
+                idCell.textContent = template.id;
+                descriptionCell.textContent = template.description;
+                radioButton.type = "radio";
+                radioButton.name = "templateId";
+                radioButton.value = template.id;
+                radioCell.appendChild(radioButton);
+                row.appendChild(radioCell);
+                row.appendChild(idCell);
+                row.appendChild(descriptionCell);
+                tableBody.appendChild(row);
+            }
+            document.querySelector("#currentPage").textContent = `Página ${page}`;
+            document.querySelector("#previous").disabled = page === 1;
+            document.querySelector("#next").disabled = endIndex >= templates.length;
+        };
+        const nextPage = () => {
+            if (currentPage * itemsPerPage < templates.length) {
+                currentPage++;
+                renderPage(currentPage);
+            }
+        };
+        const previousPage = () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderPage(currentPage);
+            }
+        };
+    </script>
+</body>
+</html>

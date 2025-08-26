@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="template1 :: head">
+    <title th:text="${pageTitle}">Home 2</title>
+</head>
+<body>
+    <header th:replace="template1 :: header"></header>
+    <main>
+        <div>
+            <h2>Bem-vindo à página inicial!</h2>
+            <p>Esta é a tela inicial personalizada do sistema HRC Systems.</p>
+        </div>
+    </main>
+    <footer th:replace="template1 :: footer"></footer>
+    <script th:replace="template1 :: scripts"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* Estilos para o menu */
+    .menu {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.1s ease-out;
+    }
+
+    .menu.open {
+      max-height: 600px; /* Altura máxima do menu quando estiver aberto */
+      transition: max-height 0.4s ease-in;
+    }
+
+    /* Estilos para o botão de mostrar/recobrir */
+    .toggle-btn {
+      background-color: #f1f1f1;
+      border: none;
+      color: #333;
+      cursor: pointer;
+      padding: 10px 20px;
+      text-align: left;
+      width: 200px;
+    }
+
+    .toggle-btn:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle-btn" onclick="toggleMenu()">Menu</button>
+  <div class="menu" id="menu">
+    <!-- Conteúdo do menu -->
+    <a href="#">Opção 1</a><br>
+    <a href="#">Opção 2</a><br>
+    <a href="#">Opção 3</a><br>
+    <a href="#">Opção 11</a><br>
+    <a href="#">Opção 12</a><br>
+    <a href="#">Opção 13</a><br>
+    <a href="#">Opção 21</a><br>
+    <a href="#">Opção 22</a><br>
+    <a href="#">Opção 23</a><br>
+    <a href="#">Opção 31</a><br>
+    <a href="#">Opção 32</a><br>
+    <a href="#">Opção 33</a><br>
+    <a href="#">Opção 41</a><br>
+    <a href="#">Opção </a><br>
+    <a href="#">Opção 43</a><br>
+    <a href="#">Opção 151</a><br>
+    <a href="#">Opção 152</a><br>
+    <a href="#">Opção 153</a><br>
+    <a href="#">Opção 1</a><br>
+    <a href="#">Opção 2</a><br>
+    <a href="#">Opção 3</a><br>
+    <a href="#">Opção 11</a><br>
+    <a href="#">Opção 12</a><br>
+    <a href="#">Opção 13</a><br>
+    <a href="#">Opção 21</a><br>
+    <a href="#">Opção 22</a><br>
+    <a href="#">Opção 23</a><br>
+    <a href="#">Opção 31</a><br>
+    <a href="#">Opção 32</a><br>
+    <a href="#">Opção 33</a><br>
+    <a href="#">Opção 41</a><br>
+    <a href="#">Opção 42</a><br>
+    <a href="#">Opção 43</a><br>
+    <a href="#">Opção 151</a><br>
+    <a href="#">Opção 152</a><br>
+    <a href="#">Opção 153</a><br>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      var menu = document.getElementById("menu");
+      menu.classList.toggle("open");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Página sem título</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #f4f4f4; color: #333; }
+        header { background: #222; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+        header h1 a { color: white; text-decoration: none; }
+        .menu-toggle { font-size: 24px; cursor: pointer; display: none; }
+        nav { display: flex; }
+        nav ul { list-style: none; display: flex; gap: 15px; position: relative; }
+        nav ul li { position: relative; }
+        nav ul li a { color: white; text-decoration: none; padding: 8px 12px; transition: background 0.3s; display: block; }
+        nav ul li a:hover { background: #444; border-radius: 4px; }
+        .submenu { display: none; position: absolute; background: #333; border-radius: 4px; top: 100%; left: 0; width: 150px; box-shadow: 0 0 5px rgba(0,0,0,0.2); }
+        .submenu li { display: block; }
+        .submenu li a { padding: 10px; display: block; color: white; }
+        .submenu li a:hover { background: #555; }
+        nav ul li:hover .submenu { display: block; }
+        main { flex: 1; padding: 20px; max-width: 1200px; margin: 20px auto; background: white; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); border-radius: 8px; }
+        footer { background: #222; color: white; text-align: center; padding: 10px; font-size: 14px; }
+        @media (max-width: 768px) { 
+            .menu-toggle { display: block; } 
+            nav { display: none; flex-direction: column; background: #222; position: absolute; top: 60px; right: 0; width: 200px; padding: 10px; border-radius: 4px; } 
+            nav ul { flex-direction: column; gap: 10px; } 
+            .submenu { position: relative; width: 100%; background: #444; display: none; }
+            nav ul li:hover .submenu { display: block; }
+            nav.show { display: flex; } 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><a href="/home">HRC Systems</a></h1>
+        <span class="menu-toggle" onclick="toggleMenu()">&#9776;</span>
+        <nav id="menu">
+            <ul>
+                <li>
+                    <a href="#">Cadastros &#9662;</a>
+                    <ul class="submenu">
+                        <li><a href="/cadastros/usuarios">Usuários</a></li>
+                        <li><a href="/cadastros/templates">Templates</a></li>
+                        <li><a href="/cadastros/moedas">Moedas</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Relatórios &#9662;</a>
+                    <ul class="submenu">
+                        <li><a href="/cadastros/usuarios">-Usuários</a></li>
+                        <li><a href="/cadastros/templates">-Templates</a></li>
+                        <li><a href="/cadastros/moedas">-Moedas</a></li>
+                    </ul>
+                </li>
+                <li><a href="/config">Config</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+       <div th:fragment="content">
+        <p>sou template</p>
+    </div>
+    </main>
+    <footer>&copy; 2025 HRC Systems - Todos os direitos reservados.</footer>
+    <script th:fragment="scripts">
+        function toggleMenu() { document.getElementById("menu").classList.toggle("show"); }
+    </script>
+</body>
+</html>
